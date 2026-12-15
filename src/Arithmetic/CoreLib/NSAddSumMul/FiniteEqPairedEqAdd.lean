@@ -26,7 +26,7 @@ theorem gaussianReal_map_eq_gaussianReal (p q r : ℝ) : (gaussianRealZeroOnePro
 theorem unit_bool_eq_gt_one_eq_gt {K : Type} [Field K] {M : FinSystem.{u} K} (hm : M.totalOf = 1) (y : M.F) {y' : M.F}
     (h0 : y'.average = 0) (ϑ : ℝ) :
     fn254 (fun (_ : Unit) (_ : Bool) => 1) (fun b => if b then y' else y) (fun b => if b then ϑ else 0) =
-      ϑ + ∫ p, max (p.1 - p.2 - ϑ) 0 ∂RFiltration.joint y y' := by
+      ϑ + ∫ p, max (p.1 - p.2 - ϑ) 0 ∂(RFiltration.joint y y') := by
   have snd := RFiltration.integrable_eq_gt_joint y y'
   have h6 : Integrable (fun p : ℝ × ℝ => p.2 + ϑ) (RFiltration.joint y y') := snd.add (integrable_const ϑ)
   have subSub : Integrable (fun p : ℝ × ℝ => max (p.1 - p.2 - ϑ) 0) (RFiltration.joint y y') :=

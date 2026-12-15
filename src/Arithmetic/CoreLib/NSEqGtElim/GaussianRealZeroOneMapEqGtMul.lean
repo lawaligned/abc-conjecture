@@ -37,7 +37,7 @@ theorem mul_integral_ioi_zero (d : ℝ) :
 variable {L : Type*} [ValLattice L]
 
 theorem integral_max_one_sub_zero_joint_zero (y : RFiltration L) (ϑ : ℝ) :
-    ∫ p, max (p.1 - p.2 - ϑ) 0 ∂RFiltration.joint y 0 = ∫ a, max (a - ϑ) 0 ∂y.lawOn := by
+    ∫ p, max (p.1 - p.2 - ϑ) 0 ∂(RFiltration.joint y 0) = ∫ a, max (a - ϑ) 0 ∂y.lawOn := by
   have e := RFiltration.joint_rescaleBy_eq_joint_map_eq_gt 1 0 y y
   rw [RFiltration.rescaleBy_one_eq, RFiltration.rescaleBy_zero_eq_const_zero, ← RFiltration.zero_eq_zero15] at e
   rw [e, RFiltration.lawOn, integral_map (by fun_prop) (by fun_prop), integral_map (by fun_prop) (by fun_prop)]

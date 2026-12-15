@@ -62,7 +62,7 @@ end
 
 theorem unit_bool_eq_gt (hm : M.totalOf = 1) (y y' : M.F) (ϑ : ℝ) :
     fn254 (fun (_ : Unit) (_ : Bool) => 1) (fun b => if b then y' else y) (fun b => if b then ϑ else 0) =
-      ∫ p, max p.1 (p.2 + ϑ) ∂RFiltration.joint y y' := by
+      ∫ p, max p.1 (p.2 + ϑ) ∂(RFiltration.joint y y') := by
   have fn94 : ExistsEqOne (fun (_ : Unit) (_ : Bool) => (1 : ℤ)) := fun _ => ⟨true, fun _ => rfl⟩
   have along_unit_eq_gt_one_eq : ∀ U : M.Sub Unit, LatticeSystem.Sub.along (fun _ : Unit => ((1 : ℤ) : K)) U = U := fun U =>
     (congrArg U.map (by ext; simp)).trans (LatticeSystem.Sub.map_one_matrix_eq U)

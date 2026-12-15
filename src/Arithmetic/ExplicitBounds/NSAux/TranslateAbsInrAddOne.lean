@@ -21,7 +21,7 @@ private theorem genPt_coeff_zero_eq (l : L) (h : 0 < dep l) :
 
 theorem translate_dep_intPt_zero (y : L → ℤ) (l : L) (h : 0 < dep l) :
     translate dep K (intPt p K y) (X (zero6 l h)) = (y l : Alg K dep) + X (zero6 l h) := by
-  rw [translate, WittPt.map_intPt_eq_intPt, eq_one_coeff_one]
+  rw [_root_.CoreLib.JetTheory.Jet.translate, WittPt.map_intPt_eq_intPt, eq_one_coeff_one]
   change ((intPt p (Alg K dep) y + genPt p dep K) l).coeff 0 = _
   rw [Pi.add_apply, WittVector.add_coeff_zero, intPt_coeff_zero_eq, genPt_coeff_zero_eq l h]
 

@@ -40,10 +40,10 @@ variable {W} in
 private theorem eq_of_exists5 (hW : FinsetImpPos.Zero6 W) {x x' : VarPath CoordIdx} (hx : x.IsTame) (hx' : x'.IsTame) :
     ∃ p q r : ℝ, dist (P.F x) (P.F x') ^ 2 = (p - q) ^ 2 + r ^ 2 ∧
       ∀ (f : ℝ × ℝ → ℝ) (C : ℝ), Continuous f → (∀ z, |f z| ≤ C * (1 + ‖z‖)) →
-        Tendsto (fun i => ∫ z, f z ∂RFiltration.joint (P.F ((W i).eqEq17 x)) (P.F ((W i).eqEq17 x'))) atTop
+        Tendsto (fun i => ∫ z, f z ∂ RFiltration.joint (P.F ((W i).eqEq17 x)) (P.F ((W i).eqEq17 x'))) atTop
           (𝓝 (∫ z, f z ∂gaussianRealZeroOneProdGaussianReal p q r)) := by
   have h2 : MemLp id 2 (RFiltration.joint (P.F x) (P.F x')) := memLp_prod_iff.2 ⟨RFiltration.memLp_eq_gt_one _ _, RFiltration.memLp_eq_gt_joint _ _⟩
-  have h0 : ∫ z, z ∂RFiltration.joint (P.F x) (P.F x') = 0 := by
+  have h0 : ∫ z, z ∂ RFiltration.joint (P.F x) (P.F x') = 0 := by
     rw [← Prod.mk_zero_zero, ← (P.rep.average_eq2 plusImp_isTame_varPath_imp P.model hx).1]
     nth_rw 2 [(P.rep.average_eq2 plusImp_isTame_varPath_imp P.model hx).1]
     rw [← (P.rep.average_eq2 plusImp_isTame_varPath_imp P.model hx').1, RFiltration.average_eq_integral_one_joint _ (P.F x'), RFiltration.average_eq_integral_joint (P.F x),

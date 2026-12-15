@@ -6,7 +6,7 @@ section
 noncomputable section
 namespace ExplicitBounds2.NS393.Zero4
 open CoreLib CoreLib.JetTheory.Jet MvPolynomial MvPolynomialPolynomialMvPolynomial Arithmetic2.V.EffectiveForm
-open ModP (Fbar)
+open CoreLib.ModP (Fbar)
 
 variable {p : ℕ} [Fact p.Prime]
 

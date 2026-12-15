@@ -139,7 +139,7 @@ theorem rel_pushforwardEq_step_mul (hδ : 0 < δ) (r3 : A.RangeStepFinite y) (r4
 
 theorem integral_abs_one_sub_abs_joint_pushforwardEq (hδ : 0 < δ) (r3 : A.RangeStepFinite y) (r4 : A.RangeStepFinite z) (hy : StepEqStep y δ R) (hz : StepEqStep z δ R)
     (P : Nat.Primes) :
-    ∫ p, |p.1 - p.2| ∂RFiltration.joint (A.pushforwardEqRes P (y ⊞₂ z)) (A.pushforwardEqRes P y ⊞₂ A.pushforwardEqRes P z) ≤ 2 * A.along P y z := by
+    ∫ p, |p.1 - p.2| ∂ RFiltration.joint (A.pushforwardEqRes P (y ⊞₂ z)) (A.pushforwardEqRes P y ⊞₂ A.pushforwardEqRes P z) ≤ 2 * A.along P y z := by
   have hw := stepEq_pushforwardEq P ((hy.stepEq_div_mul hδ).box hδ (hz.stepEq_div_mul hδ))
   have hw' := (stepEq_pushforwardEq P (hy.stepEq_div_mul hδ)).box hδ (stepEq_pushforwardEq P (hz.stepEq_div_mul hδ))
   have two : ((2 * ⌊R / δ⌋₊ : ℕ) : ℝ) * δ = ⌊R / δ⌋₊ * δ + ⌊R / δ⌋₊ * δ := by push_cast; ring

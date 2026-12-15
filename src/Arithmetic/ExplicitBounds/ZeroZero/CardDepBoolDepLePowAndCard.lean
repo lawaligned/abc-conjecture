@@ -138,7 +138,7 @@ private theorem card_depBool_dep_le (h : K.LeZeroLt) (hs : ZeroLtDep K dep τ) :
     calc Fintype.card (Struct4 dep) * (K.Q ^ 13 + 3) ≤ K.Q * (2 * K.Q ^ 13) :=
           Nat.mul_le_mul hs.cardStructDep h13
       _ = 2 * K.Q ^ 14 := by ring
-  simp only [DepBoolDep, StructDepFin, bool, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin,
+  simp only [DepBoolDep, StructDepFin, Arithmetic2.G.bool, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin,
     Fintype.card_bool]
   refine ⟨?_, ?_, ?_⟩ <;> nlinarith [key, Nat.zero_le (Fintype.card (Struct4 dep))]
 

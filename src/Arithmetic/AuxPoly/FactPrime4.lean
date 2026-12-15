@@ -81,7 +81,7 @@ variable {p : ℕ} [Fact p.Prime] {K : Type} [Field K] {d n : ℕ}
 
 private theorem translate_intPt_single_eq {l : Fin d} (z : ℤ) {v : VarT (constDep d n)} (fn94 : v.1.1 ≠ l) :
     translate _ K (intPt p K (Pi.single l z)) (X v) = X v := by
-  rw [translate, eq_one_coeff_one, Pi.add_apply, WittPt.map_intPt_eq_intPt, intPt, Pi.single_eq_of_ne fn94, Int.cast_zero, zero_add, genPt,
+  rw [_root_.CoreLib.JetTheory.Jet.translate, eq_one_coeff_one, Pi.add_apply, WittPt.map_intPt_eq_intPt, intPt, Pi.single_eq_of_ne fn94, Int.cast_zero, zero_add, genPt,
     WittVector.coeff_mk]
   split_ifs with h
   · rfl
@@ -99,7 +99,7 @@ private theorem translate_intPt_single_rename (l : Fin d) (z : ℤ) (R : Alg K (
   have key : (translate (constDep d n) K (intPt p K (Pi.single l z))).comp (rename (oneDef (n := n) l)) =
       (rename (oneDef (n := n) l)).comp (translate (constDep 1 n) K (intPt p K fun _ => z)) := by
     refine algHom_ext fun u => ?_
-    rw [AlgHom.comp_apply, AlgHom.comp_apply, rename_X, translate, translate, eq_one_coeff_one, eq_one_coeff_one]
+    rw [AlgHom.comp_apply, AlgHom.comp_apply, rename_X, _root_.CoreLib.JetTheory.Jet.translate, _root_.CoreLib.JetTheory.Jet.translate, eq_one_coeff_one, eq_one_coeff_one]
     have hw : WittVector.map (rename (oneDef (n := n) l) : Alg K (constDep 1 n) →ₐ[K] Alg K (constDep d n)).toRingHom
         ((WittPt.map (C : K →+* Alg K (constDep 1 n)) (intPt p K fun _ => z) + genPt p (constDep 1 n) K : WittPt p (Fin 1) _) u.1.1) =
         (WittPt.map (C : K →+* Alg K (constDep d n)) (intPt p K (Pi.single l z)) + genPt p (constDep d n) K : WittPt p (Fin d) _) l := by

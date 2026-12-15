@@ -67,7 +67,7 @@ theorem factPrime56 : FactPrimeFieldCharPAlg := by
       have hc : (intPt p K (fun _ : Fin 1 => ((i : ℕ) : ℤ)) 0).coeff 0 = ((i : ℕ) : K) := by
         rw [intPt]
         exact (map_intCast (WittVector.constantCoeff (p := p) (R := K)) _).trans (by push_cast; rfl)
-      rw [translate, ev, aeval_X]
+      rw [_root_.CoreLib.JetTheory.Jet.translate, ev, aeval_X]
       change ((WittPt.map (C : K →+* Alg K (constDep 1 (m + 1))) (intPt p K fun _ => ((i : ℕ) : ℤ)) +
         genPt p (constDep 1 (m + 1)) K : WittPt p (Fin 1) (Alg K (constDep 1 (m + 1)))) 0).coeff 0 = _
       rw [Pi.add_apply, WittVector.add_coeff_zero, WittPt.map, WittVector.map_coeff, hc, Polynomial.aeval_add,

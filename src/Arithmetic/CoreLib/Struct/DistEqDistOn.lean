@@ -41,7 +41,7 @@ private theorem zero_average_eq_zero {x : VarPath N} (hx : Q x) : (F x).average 
 
 include r hQ h
 theorem paired_eq_paired3 {x x' : VarPath N} (hx : Q x) (hx' : Q x') (ϑ : ℝ) :
-    J (ImpImp4.paired x x' ϑ) = ϑ + ∫ p, max (p.1 - p.2 - ϑ) 0 ∂RFiltration.joint (F x) (F x') := by
+    J (ImpImp4.paired x x' ϑ) = ϑ + ∫ p, max (p.1 - p.2 - ϑ) 0 ∂ RFiltration.joint (F x) (F x') := by
   have snd := RFiltration.integrable_eq_gt_joint (F x) (F x')
   have h8 : Integrable (fun p : ℝ × ℝ => p.2 + ϑ) (RFiltration.joint (F x) (F x')) := snd.add (integrable_const ϑ)
   have subSub : Integrable (fun p : ℝ × ℝ => max (p.1 - p.2 - ϑ) 0) (RFiltration.joint (F x) (F x')) :=
@@ -49,7 +49,7 @@ theorem paired_eq_paired3 {x x' : VarPath N} (hx : Q x) (hx' : Q x') (ϑ : ℝ) 
   have split : ∀ p : ℝ × ℝ, max p.1 (p.2 + ϑ) = (p.2 + ϑ) + max (p.1 - p.2 - ϑ) 0 := fun p => by
     rw [← max_add_add_left]
     congr 1 <;> ring
-  have deg : J (ImpImp4.paired x x' ϑ) = ∫ p, max p.1 (p.2 + ϑ) ∂RFiltration.joint (F x) (F x') := by
+  have deg : J (ImpImp4.paired x x' ϑ) = ∫ p, max p.1 (p.2 + ϑ) ∂ RFiltration.joint (F x) (F x') := by
     rw [← r.deg _ (paired_andAnd hx hx' ϑ), finiteEq_eq_gt, ← unit_bool_eq_gt r.mass]
     simp only [ImpImp4.paired, apply_ite F]
   simp only [deg, split]

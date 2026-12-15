@@ -1,0 +1,16 @@
+import Arithmetic.ExplicitBounds.NSAlgOfSize.LiftImpFieldNumberImpFieldNumber
+import Arithmetic.ExplicitBounds.NSAlgOfSize.FintypeDecidable3
+import Arithmetic.ExplicitBounds.NSAlgOfSize.FintypeDecidable
+import Arithmetic.ExplicitBounds.NSAlgOfSize.FieldChar
+import Arithmetic.ExplicitBounds.NSAlgOfSize.FintypeDecidable2
+
+section
+
+noncomputable section
+namespace ExplicitBounds2.NSAlgOfSize.NSAndJumpOne
+open NSAlgOfSize.LiftSubUnit
+
+theorem fieldChar13 : FieldCharZeroFieldCharZeroFintype :=
+  fintypeDecidable25 fintypeDecidable12 fintypeDecidable10 fieldChar6
+
+end ExplicitBounds2.NSAlgOfSize.NSAndJumpOne

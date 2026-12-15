@@ -1,0 +1,3 @@
+module
+
+public import Arithmetic.CoreLib.Closed2VarPathImp.IntegrableEqGtEqGtOfIntegrableEq

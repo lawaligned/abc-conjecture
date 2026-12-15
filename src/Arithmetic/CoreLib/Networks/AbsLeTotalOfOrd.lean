@@ -1,0 +1,156 @@
+module
+
+public import Mathlib
+
+@[expose] public section
+
+open Finset
+noncomputable section
+namespace CoreLib.Networks
+variable {V : Type} {arg77 Wo h6 h8 : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (arg77 v)]
+  [∀ v, Fintype (Wo v)] [∀ v, Fintype (h6 v)] [∀ v, Fintype (h8 v)]
+
+def ExistsImpZero (T : (∀ v, arg77 v × Wo v) → ℚ) (ord : V → ℕ) (h : ℝ) : Prop :=
+  ∃ p : V → (∀ v, arg77 v × Wo v) → ℝ, (∀ v x, 0 ≤ p v x) ∧
+    (∀ v x x', (x v).1 = (x' v).1 → (∀ u, ord u < ord v → x u = x' u) → p v x = p v x') ∧
+    (∀ v x, ∑ a : arg77 v, p v (Function.update x v (a, (x v).2)) ≤ 1) ∧
+    ∀ x, |(T x : ℝ)| ≤ Real.exp h * ∏ v, p v x
+
+def fn59 (S : (∀ v, arg77 v × Wo v) → ℚ) (T : (∀ v, h6 v × h8 v) → ℚ)
+    (x : ∀ v, (arg77 v × h6 v) × (Wo v × h8 v)) : ℚ :=
+  S (fun v => ((x v).1.1, (x v).2.1)) * T fun v => ((x v).1.2, (x v).2.2)
+
+def fn32 (n : ℕ) (T : (∀ v, arg77 v × Wo v) → ℚ) (x : ∀ v, (Fin n → arg77 v) × (Fin n → Wo v)) : ℚ :=
+  ∏ i, T fun v => ((x v).1 i, (x v).2 i)
+
+namespace NSAbsLeTotal
+set_option linter.unusedSectionVars false
+
+private theorem eq_gt_update_eq {X Y : V → Type} (g : ∀ v, X v → Y v) (x : ∀ v, X v) (v : V) (a : X v) :
+    (fun w => g w (Function.update x v a w)) = Function.update (fun w => g w (x w)) v (g v a) :=
+  funext fun w => Function.apply_update g x v a w
+
+theorem existsImp_add {S : (∀ v, arg77 v × Wo v) → ℚ} {T : (∀ v, h6 v × h8 v) → ℚ} {ord : V → ℕ} {h h' : ℝ}
+    (hS : ExistsImpZero S ord h) (hT : ExistsImpZero T ord h') : ExistsImpZero (fn59 S T) ord (h + h') := by
+  obtain ⟨p, p0, h9, psum, pS⟩ := hS
+  obtain ⟨q, q0, x2, x3, h10⟩ := hT
+  refine ⟨fun v x => p v (fun w => ((x w).1.1, (x w).2.1)) * q v fun w => ((x w).1.2, (x w).2.2),
+    fun v x => mul_nonneg (p0 ..) (q0 ..), fun v x x' h1 h2 => ?_, fun v x => ?_, fun x => ?_⟩
+  · exact congrArg₂ _ (h9 v _ _ (by simp only [h1]) fun u hu => by simp only [h2 u hu])
+      (x2 v _ _ (by simp only [h1]) fun u hu => by simp only [h2 u hu])
+  · simp only [eq_gt_update_eq (X := fun w => (arg77 w × h6 w) × (Wo w × h8 w)) fun w a => (a.1.1, a.2.1),
+      eq_gt_update_eq (X := fun w => (arg77 w × h6 w) × (Wo w × h8 w)) fun w a => (a.1.2, a.2.2)]
+    simp only [Fintype.sum_prod_type, ← sum_mul_sum]
+    exact (mul_le_of_le_one_left (sum_nonneg fun _ _ => q0 ..) (psum v _)).trans (x3 v _)
+  · rw [fn59, Rat.cast_mul, abs_mul, Real.exp_add, prod_mul_distrib, mul_mul_mul_comm]
+    exact mul_le_mul (pS _) (h10 _) (abs_nonneg _) ((abs_nonneg _).trans (pS _))
+
+theorem existsImp_mul {T : (∀ v, arg77 v × Wo v) → ℚ} {ord : V → ℕ} {h : ℝ} (hT : ExistsImpZero T ord h) (n : ℕ) :
+    ExistsImpZero (fn32 n T) ord (n * h) := by
+  obtain ⟨p, p0, h9, psum, x2⟩ := hT
+  refine ⟨fun v x => ∏ i, p v fun w => ((x w).1 i, (x w).2 i), fun v x => prod_nonneg fun _ _ => p0 ..,
+    fun v x x' h1 h2 => ?_, fun v x => ?_, fun x => ?_⟩
+  · exact prod_congr rfl fun i _ => h9 v _ _ (congrFun h1 i) fun u hu => by simp only [h2 u hu]
+  · have e (i : Fin n) := eq_gt_update_eq (X := fun w => (Fin n → arg77 w) × (Fin n → Wo w)) fun w a => (a.1 i, a.2 i)
+    simp only [e]
+    rw [← Fintype.prod_sum fun i a => p v (Function.update (fun w => ((x w).1 i, (x w).2 i)) v (a, (x v).2 i))]
+    exact prod_le_one₀ (fun i _ => sum_nonneg fun _ _ => p0 ..) fun i _ => psum v _
+  · rw [fn32, Rat.cast_prod, abs_prod, Real.exp_nat_mul, prod_comm, ← Fin.prod_const, ← prod_mul_distrib]
+    exact prod_le_prod₀ (fun _ _ => abs_nonneg _) fun i _ => x2 _
+
+section eqGt15
+variable (T : (∀ v, arg77 v × Wo v) → ℚ) (ord : V → ℕ)
+
+open Classical in
+private def totalOf (k : ℕ) (x : ∀ v, arg77 v × Wo v) : ℝ := ∑ x' with ∀ u, ord u < k → x' u = x u, |(T x' : ℝ)|
+
+private theorem zero_le_totalOf (k : ℕ) (x : ∀ v, arg77 v × Wo v) : 0 ≤ totalOf T ord k x :=
+  sum_nonneg fun _ _ => abs_nonneg _
+
+private theorem totalOf_ord_eq_totalOf {k k' : ℕ} {x y : ∀ v, arg77 v × Wo v} (hk : ∀ u, ord u < k ↔ ord u < k')
+    (h : ∀ u, ord u < k → x u = y u) : totalOf T ord k x = totalOf T ord k' y := by
+  classical
+  unfold totalOf
+  refine sum_congr (filter_congr fun x' _ => forall_congr' fun u => ?_) fun _ _ => rfl
+  rw [← hk]
+  exact forall_congr' fun hu => by rw [h u hu]
+
+private theorem totalOf_ord_add_one (k : ℕ) (x : ∀ v, arg77 v × Wo v) : totalOf T ord (k + 1) x ≤ totalOf T ord k x := by
+  refine sum_le_sum_of_subset_of_nonneg (fun x' hx' => ?_) fun _ _ _ => abs_nonneg _
+  simp only [mem_filter, mem_univ, true_and] at hx' ⊢
+  exact fun u hu => hx' u (Nat.lt_succ_of_lt hu)
+
+private theorem sum_totalOf_ord_add (v : V) (x : ∀ v, arg77 v × Wo v) :
+    ∑ a : arg77 v, totalOf T ord (ord v + 1) (Function.update x v (a, (x v).2)) ≤ totalOf T ord (ord v) x := by
+  classical
+  rw [totalOf, ← sum_fiberwise _ fun x' : ∀ v, arg77 v × Wo v => (x' v).1]
+  refine sum_le_sum fun a _ => sum_le_sum_of_subset_of_nonneg (fun x' hx' => ?_) fun _ _ _ => abs_nonneg _
+  simp only [mem_filter, mem_univ, true_and] at hx' ⊢
+  refine ⟨fun u hu => ?_, by simp [hx' v (Nat.lt_succ_self _)]⟩
+  rw [hx' u (Nat.lt_succ_of_lt hu), Function.update_of_ne (ne_of_apply_ne ord hu.ne)]
+
+private theorem abs_le_totalOf_ord (k : ℕ) (x : ∀ v, arg77 v × Wo v) : |(T x : ℝ)| ≤ totalOf T ord k x :=
+  single_le_sum (f := fun x' => |(T x' : ℝ)|) (fun _ _ => abs_nonneg _) (by simp)
+
+variable {T ord}
+
+theorem existsImp7 (h10 : Function.Injective ord) (t : V)
+    (ht : ∀ v ≠ t, ord t < ord v) [Subsingleton (arg77 t)] (hW : ∀ v ≠ t, Subsingleton (Wo v)) {h : ℝ}
+    (hh : ∀ a, open Classical in ∑ x with x t = a, |(T x : ℝ)| ≤ Real.exp h) : ExistsImpZero T ord h := by
+  let p : V → (∀ v, arg77 v × Wo v) → ℝ := fun v x =>
+    if v = t then 1 else totalOf T ord (ord v + 1) x / totalOf T ord (ord v) x
+  have p0 (v x) : 0 ≤ p v x := by
+    simp only [p]
+    split_ifs
+    exacts [zero_le_one, div_nonneg (zero_le_totalOf ..) (zero_le_totalOf ..)]
+  refine ⟨p, p0, fun v x x' h1 h2 => ?_, fun v x => ?_, fun x => ?_⟩
+  · by_cases fn94 : v = t
+    · simp only [p, fn94, ite_true]
+    have := hW v fn94
+    have h3 : ∀ u, ord u < ord v + 1 → x u = x' u := fun u hu => by
+      rcases (Nat.le_of_lt_succ hu).eq_or_lt with e | e
+      · obtain rfl := h10 e
+        exact Prod.ext h1 (Subsingleton.elim ..)
+      · exact h2 u e
+    simp only [p, totalOf_ord_eq_totalOf T ord (fun _ => Iff.rfl) h2, totalOf_ord_eq_totalOf T ord (fun _ => Iff.rfl) h3]
+  · by_cases fn94 : v = t
+    · subst fn94
+      simpa [p] using Fintype.card_le_one_iff_subsingleton.2 ‹_›
+    have e (a : arg77 v) : totalOf T ord (ord v) (Function.update x v (a, (x v).2)) = totalOf T ord (ord v) x :=
+      totalOf_ord_eq_totalOf T ord (fun _ => Iff.rfl) fun u hu => Function.update_of_ne (ne_of_apply_ne ord hu.ne) ..
+    simp only [p, fn94, ite_false, e, ← sum_div]
+    exact div_le_one_of_le₀ (sum_totalOf_ord_add T ord v x) (zero_le_totalOf ..)
+  have h11 : ∀ k, ord t + 1 ≤ k → totalOf T ord k x ≤ Real.exp h * ∏ v with ord v < k, p v x := fun k hk => by
+    induction k, hk using Nat.le_induction with
+    | base =>
+      have only (v : V) : ord v < ord t + 1 ↔ v = t :=
+        ⟨fun fn94 => by_contra fun x2 => (ht v x2).not_ge (Nat.le_of_lt_succ fn94), fun e => e ▸ Nat.lt_succ_self _⟩
+      rw [prod_eq_one fun v fn94 => ite_eq_left ((only v).1 (mem_filter.1 fn94).2), mul_one]
+      refine le_trans (le_of_eq ?_) (hh (x t))
+      exact sum_congr (by ext x'; simp [only]) fun _ _ => rfl
+    | succ k hk ih =>
+      by_cases fn94 : ∃ v, ord v = k
+      · obtain ⟨v, rfl⟩ := fn94
+        have hvt : v ≠ t := fun e => by simp [e] at hk
+        have hs : (univ.filter fun u => ord u < ord v + 1) = insert v (univ.filter fun u => ord u < ord v) := by
+          ext u
+          simp [le_iff_eq_or_lt, h10.eq_iff]
+        rw [hs, prod_insert (by simp), mul_left_comm]
+        refine le_trans ?_ (mul_le_mul_of_nonneg_left ih (p0 v x))
+        simp only [p, hvt, ite_false]
+        rcases (zero_le_totalOf T ord (ord v) x).eq_or_lt with e | e
+        · rw [← e, mul_zero]
+          exact e ▸ totalOf_ord_add_one T ord (ord v) x
+        · rw [div_mul_cancel₀ _ e.ne']
+      · have statement_eq (u : V) : ord u < k + 1 ↔ ord u < k := by
+          have := not_exists.1 fn94 u
+          omega
+        simp only [statement_eq]
+        exact (totalOf_ord_add_one T ord k x).trans ih
+  obtain ⟨k, hk⟩ := Finite.exists_le ord
+  have := (abs_le_totalOf_ord T ord _ x).trans (h11 (k + 1) (Nat.succ_le_succ (hk t)))
+  rwa [filter_true_of_mem fun v _ => Nat.lt_succ_of_le (hk v)] at this
+
+end eqGt15
+end NSAbsLeTotal
+end CoreLib.Networks

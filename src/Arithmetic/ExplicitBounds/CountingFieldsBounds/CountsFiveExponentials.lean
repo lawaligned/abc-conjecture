@@ -1,0 +1,11 @@
+import Arithmetic.ExplicitBounds.CountingFieldsBounds.CountsFiveExponentials2
+import Arithmetic.ExplicitBounds.NSAddLePow.FintypeDecidableHeightFn
+
+namespace ExplicitBounds2.CountingFieldsBounds2.TowerConstants2
+
+theorem allCountsWith2_towerConst2_2 : CountingFieldsBounds2.AllCountsWith2 towerConst2 := allCountsWith2_towerConst2_3
+    NS393.NSAddLePow.zeroLt35
+
+theorem countsFiveExponentials2 : CountsFiveExponentials2 := countsFiveExponentials2_3 NS393.NSAddLePow.zeroLt35
+
+end ExplicitBounds2.CountingFieldsBounds2.TowerConstants2

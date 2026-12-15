@@ -1,0 +1,7 @@
+import Arithmetic.ExplicitBounds.NSFieldNumberField.MapSubOne
+
+namespace CountingFields2.NS117
+
+export ExplicitBounds2.NSFieldNumberField.NSFieldCharZero (HeightOneSpectrumNot_memAsIdeal)
+
+end CountingFields2.NS117

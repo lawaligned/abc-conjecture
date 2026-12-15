@@ -1,0 +1,9 @@
+import Arithmetic.AbcSetup.Polynomials
+
+namespace ExplicitBounds2.Abc.AbcReduction
+export Arithmetic2.AbcSetup (
+  AbcVars Place2 linForm factorRel fam exponents thresholds sizeBound auxSpace toAbcJets
+  relPt abcNull HasAuxPoly AuxPolyExists FactPrimeField30 FactPrimeFieldFinExists FactPrimeFieldFinAlg
+  FactPrimeField27 FactPrimeFieldAbcVarsImp FactPrimeAbcVars PowerDecomp SmallPolys ParamIneq CounterexamplePoint AbcBeyond CriterionGivesAbc
+  FactPrimeImpFactPrimeImpAuxPolyExists FactPrimeImpFactPrime11 FactPrimeImpFactPrime12 FactPrimeImpFactPrime6 PowerDecompImpCounterexamplePoint SmallPolysImpCounterexamplePoint)
+end ExplicitBounds2.Abc.AbcReduction

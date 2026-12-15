@@ -1,0 +1,53 @@
+import Arithmetic.ExplicitBounds.NSAddLePow.FieldPolynomial
+import Arithmetic.ExplicitBounds.NSAddLePow.CommRing4
+import Arithmetic.ExplicitBounds.NSAddLePow.FieldChar
+import Arithmetic.ExplicitBounds.NSAddLePow.CommRing3
+import Arithmetic.ExplicitBounds.NSAddLePow.FieldPolynomial2
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldPower2
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldPower
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldAbsolute2
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldChar5
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldChar4
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldAbsolute
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldChar3
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldChar6
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldChar2
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldChar
+import Arithmetic.ExplicitBounds.NSAddLePow.CommRing
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldNumber3
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.CommRing
+import Arithmetic.ExplicitBounds.NSAddLePow.FieldNumber2
+import Arithmetic.ExplicitBounds.NSAddLePow.ImpMatrix
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldNumber4
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldNumber6
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldNumber
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.MatrixFin
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldNumber9
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.ImpMatrix
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldNumber2
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldNumber8
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldNumber5
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldNumber10
+import Arithmetic.ExplicitBounds.ExistsFinImpMvPolynomialFin.FieldNumber7
+import Arithmetic.ExplicitBounds.NSAddLePow.CommRing2
+import Arithmetic.ExplicitBounds.NSEq.FieldNumber2
+import Arithmetic.ExplicitBounds.NSEq.CardAlgEquivMulSum
+import Arithmetic.ExplicitBounds.NSEq.ValuationEqOne
+
+section
+
+namespace ExplicitBounds2.NS393.ExistsFinImpMvPolynomialFin
+open NS393.NSAddLePow NS393.NSEqAbsNorm
+
+theorem fn111 : ExistsFinImpMvPolynomialFin :=
+  existsFin9 fieldPolynomial2 commRing16 fieldChar3 commRing7 fieldPolynomial3
+    (commRing2 fieldPower fieldPower2 fieldAbsolute6 fieldChar8 fieldChar5 fieldAbsolute10
+      fieldChar10 fieldChar15 fieldChar16 fieldChar12)
+    commRing14 (commRing6 fieldNumber52 commRing17) fieldNumber65 impMatrix
+    (fieldNumber38 ⟨fieldNumber63, fieldNumber56, fieldNumber43, matrixFin2, fieldNumber31, impMatrix2,
+      fieldNumber47, fieldNumber26, fieldNumber22, fieldNumber2,
+      fieldNumber66⟩ NSEq.fieldNumber9 NSEq.fieldNumber6 NSEq.impField3
+          NSEq.impField5)
+    commRing4
+
+end ExplicitBounds2.NS393.ExistsFinImpMvPolynomialFin
